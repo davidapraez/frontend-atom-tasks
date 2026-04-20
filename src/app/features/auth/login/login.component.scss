@@ -1,0 +1,80 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fff3ef 0%, #fce4d6 50%, #fff 100%);
+  padding: 24px 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  border-radius: 20px;
+  padding: 40px 36px;
+  box-shadow: 0 16px 48px rgba(230, 74, 25, 0.15), 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+
+  .brand-icon { font-size: 2.4rem; }
+
+  .brand-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+  }
+}
+
+.brand-subtitle {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 14px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-icon {
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.full-width { width: 100%; }
+
+.submit-btn {
+  height: 52px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px !important;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: 0.3px;
+}
+
+.login-footer {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #bdbdbd;
+  text-align: center;
+}

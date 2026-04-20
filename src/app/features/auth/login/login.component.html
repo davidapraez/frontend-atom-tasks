@@ -1,0 +1,48 @@
+<div class="login-container">
+
+  <div class="login-card">
+    <div class="login-header">
+      <div class="brand">
+        <span class="brand-icon">🚀</span>
+        <h1 class="brand-title">ATOM Tasks</h1>
+      </div>
+      <p class="brand-subtitle">Ingresa tu correo para continuar</p>
+    </div>
+
+    @if (loading) {
+      <app-loading-spinner message="Verificando usuario..." />
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="login-form">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo electrónico</mat-label>
+          <mat-icon matPrefix class="field-icon">email</mat-icon>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="tu@correo.com"
+            autocomplete="email"
+            aria-label="Correo electrónico"
+          />
+          @if (getError('email')) {
+            <mat-error>{{ getError('email') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          class="full-width submit-btn"
+          [disabled]="loading"
+        >
+          <mat-icon>login</mat-icon>
+          Ingresar
+        </button>
+      </form>
+    }
+  </div>
+
+  <p class="login-footer">Challenge Técnico — ATOM FullStack Developer</p>
+</div>
