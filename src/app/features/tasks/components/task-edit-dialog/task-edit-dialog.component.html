@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Editar tarea</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" novalidate class="edit-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="title" aria-label="Título de la tarea" />
+      @if (getError('title')) {
+        <mat-error>{{ getError('title') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Categoría</mat-label>
+      <mat-select formControlName="category" aria-label="Categoría">
+        @for (cat of categories; track cat.value) {
+          <mat-option [value]="cat.value">
+            <mat-icon>{{ cat.icon }}</mat-icon>
+            {{ cat.label }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput formControlName="description" rows="4"
+        aria-label="Descripción de la tarea"></textarea>
+      @if (getError('description')) {
+        <mat-error>{{ getError('description') }}</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="onSave()">Guardar cambios</button>
+</mat-dialog-actions>
