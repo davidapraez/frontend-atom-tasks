@@ -1,0 +1,47 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="task-form">
+  <h3 class="form-title">
+    <mat-icon>add_task</mat-icon>
+    Nueva tarea
+  </h3>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="field-title">
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="title" placeholder="¿Qué hay que hacer?" aria-label="Título de la tarea" />
+      @if (getError('title')) {
+        <mat-error>{{ getError('title') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field-category">
+      <mat-label>Categoría</mat-label>
+      <mat-select formControlName="category" aria-label="Categoría">
+        @for (cat of categories; track cat.value) {
+          <mat-option [value]="cat.value">
+            <mat-icon class="option-icon">{{ cat.icon }}</mat-icon>
+            {{ cat.label }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Descripción</mat-label>
+    <textarea
+      matInput
+      formControlName="description"
+      placeholder="Agrega más detalles..."
+      rows="2"
+      aria-label="Descripción de la tarea"
+    ></textarea>
+    @if (getError('description')) {
+      <mat-error>{{ getError('description') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="submit" class="submit-btn">
+    <mat-icon>add</mat-icon>
+    Agregar tarea
+  </button>
+</form>

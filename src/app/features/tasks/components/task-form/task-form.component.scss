@@ -1,0 +1,64 @@
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  .form-title {
+    margin: 0 0 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    mat-icon {
+      color: var(--primary);
+    }
+  }
+
+  .form-row {
+    display: flex;
+    gap: 12px;
+
+    .field-title {
+      flex: 2;
+    }
+
+    .field-category {
+      flex: 1;
+      min-width: 140px;
+    }
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  .submit-btn {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px !important;
+    height: 44px;
+    padding: 0 24px;
+  }
+
+  ::ng-deep .option-icon {
+    font-size: 18px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .task-form .form-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
