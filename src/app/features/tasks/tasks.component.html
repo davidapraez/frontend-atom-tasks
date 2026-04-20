@@ -1,0 +1,74 @@
+<div class="tasks-layout">
+
+  <mat-toolbar class="toolbar">
+    <span class="toolbar-brand">🚀 ATOM Tasks</span>
+    <span class="spacer"></span>
+    <span class="user-email">{{ currentUser()?.email }}</span>
+    <button mat-icon-button (click)="onLogout()" matTooltip="Cerrar sesión" aria-label="Cerrar sesión">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <main class="tasks-content">
+
+    <section class="stats-row" aria-label="Resumen de tareas">
+      <div class="stat-card">
+        <span class="stat-number">{{ stats().total }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card pending">
+        <span class="stat-number">{{ stats().pending }}</span>
+        <span class="stat-label">Pendientes</span>
+      </div>
+      <div class="stat-card completed">
+        <span class="stat-number">{{ stats().completed }}</span>
+        <span class="stat-label">Completadas</span>
+      </div>
+    </section>
+
+    <section aria-label="Agregar nueva tarea">
+      <app-task-form (taskSubmit)="onAddTask($event)" />
+    </section>
+
+    <section aria-label="Filtros">
+      <app-task-filter (filterChange)="onFilterChange($event)" />
+    </section>
+
+    <section aria-label="Lista de tareas">
+      <div class="list-header">
+        <h2 class="list-title">Tareas</h2>
+        <span class="task-count">
+          {{ filteredTasks().length }} de {{ stats().total }}
+        </span>
+      </div>
+
+      @if (loading) {
+        <app-loading-spinner message="Cargando tareas..." />
+      } @else if (stats().total === 0) {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">task_alt</mat-icon>
+          <p class="empty-title">¡Sin tareas aún!</p>
+          <p class="empty-sub">Agrega tu primera tarea usando el formulario de arriba.</p>
+        </div>
+      } @else if (filteredTasks().length === 0) {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">search_off</mat-icon>
+          <p class="empty-title">Sin resultados</p>
+          <p class="empty-sub">Ninguna tarea coincide con los filtros aplicados.</p>
+        </div>
+      } @else {
+        <div class="task-list">
+          @for (task of filteredTasks(); track trackById($index, task)) {
+            <app-task-card
+              [task]="task"
+              (toggleComplete)="onToggleComplete($event)"
+              (edit)="onEditTask($event)"
+              (delete)="onDeleteTask($event)"
+            />
+          }
+        </div>
+      }
+    </section>
+
+  </main>
+</div>
