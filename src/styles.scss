@@ -1,0 +1,68 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Paleta naranja ATOM
+$atom-primary: mat.define-palette(mat.$deep-orange-palette, 600);
+$atom-accent:  mat.define-palette(mat.$blue-grey-palette, 400);
+$atom-warn:    mat.define-palette(mat.$red-palette);
+
+$atom-theme: mat.define-light-theme((
+  color: (
+    primary: $atom-primary,
+    accent:  $atom-accent,
+    warn:    $atom-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'Roboto, "Helvetica Neue", sans-serif',
+  ),
+  density: 0,
+));
+
+@include mat.all-component-themes($atom-theme);
+
+// Variables CSS globales
+:root {
+  --primary:     #e64a19;
+  --primary-rgb: 230, 74, 25;
+  --accent:      #78909c;
+  --success:     #43a047;
+  --warn:        #e53935;
+
+  --bg-surface:  #f7f7f8;
+  --bg-card:     #ffffff;
+
+  --text-primary:   #1a1a2e;
+  --text-secondary: #6b7280;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.12);
+}
+
+// Reset
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+// Angular Material overrides
+.mat-mdc-card {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.mat-mdc-dialog-container {
+  border-radius: 16px !important;
+}
+
+// Scrollbar sutil
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
