@@ -1,0 +1,49 @@
+<div class="filter-container">
+  <form [formGroup]="form" class="filter-form">
+
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-label>Buscar tareas...</mat-label>
+      <input
+        matInput
+        formControlName="search"
+        appAutoFocus
+        aria-label="Buscar tareas"
+        autocomplete="off"
+      />
+      @if (form.value.search) {
+        <button matSuffix mat-icon-button (click)="clearSearch()" aria-label="Limpiar búsqueda">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <mat-button-toggle-group formControlName="status" aria-label="Filtrar por estado" class="status-toggle">
+      <mat-button-toggle value="all">Todas</mat-button-toggle>
+      <mat-button-toggle value="pending">Pendientes</mat-button-toggle>
+      <mat-button-toggle value="completed">Completadas</mat-button-toggle>
+    </mat-button-toggle-group>
+
+  </form>
+
+  <div class="category-chips" role="group" aria-label="Filtrar por categoría">
+    <button
+      class="category-chip"
+      [class.active]="selectedCategory === 'all'"
+      (click)="selectCategory('all')"
+    >
+      Todas
+    </button>
+    @for (cat of categories; track cat.value) {
+      <button
+        class="category-chip"
+        [class.active]="selectedCategory === cat.value"
+        [style.--chip-color]="cat.color"
+        (click)="selectCategory(cat.value)"
+      >
+        <mat-icon class="chip-icon">{{ cat.icon }}</mat-icon>
+        {{ cat.label }}
+      </button>
+    }
+  </div>
+</div>
