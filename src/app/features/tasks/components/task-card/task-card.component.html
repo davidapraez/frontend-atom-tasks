@@ -1,0 +1,55 @@
+<mat-card class="task-card" [class.completed]="task.completed"
+  [style.--cat-color]="categoryInfo.color">
+  <mat-card-content>
+
+    <div class="task-header">
+      <mat-checkbox
+        [checked]="task.completed"
+        (change)="onToggle()"
+        [attr.aria-label]="'Marcar como ' + (task.completed ? 'pendiente' : 'completada')"
+        color="primary"
+        class="task-checkbox"
+      />
+
+      <div class="task-info">
+        <h3 class="task-title" [class.strikethrough]="task.completed">
+          {{ task.title }}
+        </h3>
+        <div class="task-meta">
+          <span class="category-badge" [style.background]="categoryInfo.color + '1a'"
+            [style.color]="categoryInfo.color">
+            <mat-icon class="meta-icon">{{ categoryInfo.icon }}</mat-icon>
+            {{ categoryInfo.label }}
+          </span>
+          <span class="task-date">
+            <mat-icon class="meta-icon">schedule</mat-icon>
+            {{ formatDate(task.createdAt) }}
+          </span>
+        </div>
+      </div>
+
+      <div class="task-actions">
+        <button mat-icon-button (click)="onEdit()"
+          matTooltip="Editar tarea" aria-label="Editar tarea">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="onDelete()"
+          matTooltip="Eliminar tarea" aria-label="Eliminar tarea">
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <p class="task-description" [class.faded]="task.completed">
+      {{ task.description }}
+    </p>
+
+    <div class="task-footer">
+      <span class="status-badge" [class.status-done]="task.completed">
+        <mat-icon class="meta-icon">{{ task.completed ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+        {{ task.completed ? 'Completada' : 'Pendiente' }}
+      </span>
+    </div>
+
+  </mat-card-content>
+</mat-card>
