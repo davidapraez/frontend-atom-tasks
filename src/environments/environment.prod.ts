@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://YOUR_CLOUD_FUNCTION_URL',
+  apiUrl: 'https://api-gkjhev37oa-uc.a.run.app',
 };
